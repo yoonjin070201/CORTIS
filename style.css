@@ -1,0 +1,601 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0A101A; /* 이미지의 어두운 남색 배경 */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 5px;
+    position: relative;
+    z-index: 10;
+    background-color: #0A101A;
+}
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    white-space: nowrap;
+    padding: 2px 0;
+}
+
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    min-width: 100%;
+    animation: marquee 15s linear infinite;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #AFEFDF;
+}
+
+.marquee-content span {
+    margin-right: 150px;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.logo {
+    margin: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 40px;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+}
+
+.nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    transition: opacity 0.3s ease;
+}
+
+.nav a:hover {
+    opacity: 0.7;
+}
+
+.hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-placeholder {
+    width: 90%;
+    margin: 0 auto;
+    height: auto;
+    overflow: hidden;
+}
+
+.hero-image-placeholder img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.logo img {
+    max-height: 80px;
+    width: auto;
+}
+
+.nav a img {
+    max-height: 40px;
+    width: auto;
+    display: block;
+}
+
+.hover-wave {
+    position: absolute;
+    bottom: -19px;
+    left: 0;
+    width: 250px;
+    height: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(0);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+    z-index: 20;
+}
+
+.large-text-section {
+    width: 100%;
+    height: 1200vh;
+    position: relative;
+    background-color: #0A101A;
+}
+
+.hero-image-sticky {
+    position: sticky;
+    top: 50vh;
+    transform: translateY(-50%);
+    width: 80%;
+    max-width: 1400px;
+    margin: 0 auto;
+    z-index: 0;
+}
+
+.hero-image-sticky img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.scroll-text-container {
+    position: sticky;
+    top: 50vh;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1; /* Ensure text is above the image */
+}
+
+.scroll-logo {
+    margin-top: 0px;
+    opacity: 0;
+    filter: brightness(0) saturate(100%) invert(87%) sepia(24%) saturate(612%) hue-rotate(107deg) brightness(101%) contrast(92%);
+    /* width will be set dynamically via JS to match CORTIS width */
+}
+
+.scroll-text {
+    width: 100%;
+    color: #AFEFDF;
+    font-family: 'Inter', sans-serif;
+    font-size: 6vw;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.2;
+    opacity: 0;
+    white-space: nowrap;
+    transform: scaleY(2.5);
+    transform-origin: bottom center;
+    position: relative;
+}
+
+.letter {
+    display: inline-block;
+    position: relative;
+}
+
+/* Meet Cortis Page Styles */
+.meet-page {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.meet-header {
+    background-color: #0A101A;
+    padding-bottom: 20px;
+}
+
+.meet-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.left-grey-band {
+    width: 30%;
+    background-color: #AFEFDF;
+    min-height: 100vh;
+}
+
+.right-content {
+    width: 70%;
+    padding: 80px 10%;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.huge-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 8vw;
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+.content-block {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.8;
+    letter-spacing: -0.5px;
+}
+
+.right-align {
+    text-align: right;
+    align-self: flex-end;
+    max-width: 100%;
+    word-break: keep-all;
+}
+
+.right-align p {
+    margin-bottom: 20px;
+}
+
+.image-block {
+    width: 100%;
+    display: flex;
+}
+
+.image-block img {
+    max-width: 100%;
+    height: auto;
+}
+
+.full-width {
+    justify-content: flex-start;
+}
+
+.right-align-img {
+    justify-content: flex-end;
+}
+
+.left-align-img {
+    justify-content: flex-start;
+}
+
+.right-align-img img,
+.left-align-img img {
+    width: 60%;
+}
+
+/* Footer for Meet Page */
+footer {
+    background-color: #0A101A;
+    padding: 60px 50px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.footer-logo img {
+    max-height: 80px;
+    width: auto;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.blinking {
+    opacity: 1;
+    animation: blink 1.5s infinite ease-in-out;
+}
+
+/* We Are Cortis Page Styles */
+.we-are-layout {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #FFFFFF 0%, #AFEFDF 100%);
+    display: flex;
+    justify-content: center;
+    padding: 100px 0;
+}
+
+.member-container {
+    width: 80%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 250px;
+}
+
+.member-block.vertical {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 80vh;
+}
+
+.member-block.horizontal {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 80vh;
+}
+
+.member-block .photo,
+.member-block .name-img {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.member-block.visible .photo,
+.member-block.visible .name-img {
+    opacity: 1;
+    transform: none;
+}
+
+.member-block.vertical .photo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.member-block.vertical .name-img {
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
+.member-block.horizontal .photo {
+    width: 55%;
+    height: auto;
+    display: block;
+}
+
+.member-block.horizontal .name-img {
+    width: 40%;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+/* Sound of Cortis Page Styles */
+.sound-page {
+    background-color: #121212;
+}
+
+.sound-page .meet-header {
+    background-color: #121212; /* 배너 배경 검정색화 */
+}
+
+.sound-page footer {
+    background-color: #121212;
+}
+
+.sound-layout {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    min-height: 100vh;
+}
+
+.library-header {
+    margin-bottom: 40px;
+}
+
+.library-title-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.library-logo {
+    width: 40px;
+    height: auto;
+}
+
+.library-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.pill-button {
+    display: inline-block;
+    background-color: #E2F4E2;
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pill-button:hover {
+    background-color: #c7ecc7;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 60px;
+    column-gap: 24px;
+}
+
+.album-card {
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.album-card:hover {
+    opacity: 0.8;
+}
+
+.album-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.album-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-card h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.album-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #A7A7A7;
+}
+
+/* =========================================
+   Responsive Design / Mobile Optimization 
+   ========================================= */
+@media screen and (max-width: 768px) {
+    /* Header & Navigation */
+    .nav ul {
+        padding: 0 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    .nav a img {
+        max-height: 24px;
+    }
+    
+    .marquee-content span {
+        font-size: 1.5rem;
+    }
+    
+    /* Index Page Text Animation */
+    .hero-image-sticky {
+        width: 90%; /* 모바일에서는 사진이 너무 작아지지 않게 유지 */
+    }
+
+    .scroll-text {
+        font-size: 12vw; /* Make scroll text fit mobile screens better */
+    }
+    .scroll-logo {
+        width: 80vw;
+    }
+
+    /* Meet Cortis Page */
+    .meet-layout {
+        flex-direction: column; /* Stack the grey band and the content */
+    }
+    
+    .left-grey-band {
+        width: 100%;
+        min-height: 40px; /* Turn into a horizontal top bar on mobile */
+    }
+    
+    .right-content {
+        width: 100%;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+    
+    .huge-title {
+        font-size: 15vw; /* Responsive huge title */
+        letter-spacing: -2px;
+    }
+    
+    .right-align-img,
+    .left-align-img {
+        padding-right: 0;
+        padding-left: 0;
+        justify-content: center; /* Center images on mobile */
+    }
+
+    .right-align-img img,
+    .left-align-img img {
+        max-width: 100%;
+    }
+    
+    /* We Are Cortis Page */
+    .we-are-layout {
+        padding: 50px 0;
+    }
+
+    .member-container {
+        width: 90%;
+        gap: 80px;
+    }
+    
+    .member-block.horizontal {
+        flex-direction: column; /* Stack horizontal blocks vertically on mobile */
+        gap: 20px;
+    }
+    
+    .member-block.horizontal .photo {
+        width: 100%;
+    }
+    
+    .member-block.horizontal .name-img {
+        width: 80%;
+        align-self: flex-start;
+    }
+    
+    /* Sound of Cortis Page */
+    .album-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet/large mobile */
+        row-gap: 40px;
+        column-gap: 16px;
+    }
+    
+    .library-title {
+        font-size: 24px;
+    }
+    
+    .sound-layout {
+        padding: 40px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    /* Small Mobile Phones */
+    .album-grid {
+        grid-template-columns: 1fr; /* Stack albums 1 per row */
+    }
+    
+    .nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
